@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Regression Results | Customer Engagement and Purchase Conversion</title>
+
+<style>
+
+:root {
+    color-scheme: light;
+    --ink: #192c40;
+    --muted: #566574;
+    --navy: #215880;
+    --line: #dce4ea;
+    --pale: #f2f6f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: #fafbfc;
+    margin: 0;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 1070px;
+    margin: 42px auto;
+    padding: 0 24px 56px;
+}
+
+h1 {
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 0 0 28px;
+}
+
+section {
+    margin: 0 0 26px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px 26px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.model-note {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+}
+
+.scroll {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 15px;
+    min-width: 650px;
+}
+
+caption {
+    text-align: left;
+    font-weight: 600;
+    padding: 0 0 12px;
+}
+
+thead th {
+    color: #263b4d;
+    font-weight: 700;
+    text-align: right;
+    background: var(--pale);
+    border-top: 2px solid var(--navy);
+    border-bottom: 1px solid var(--line);
+}
+
+thead th:first-child {
+    text-align: left;
+}
+
+th, td {
+    padding: 13px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--line);
+}
+
+tbody th {
+    text-align: left;
+    font-weight: 600;
+}
+
+tbody td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ci {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 400;
+}
+
+.notes {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 14px 0 0;
+}
+
+.notes p {
+    margin: 7px 0;
+}
+
+.foot {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+@media (max-width: 650px) {
+    h1 { font-size: 23px; }
+    section { padding: 18px 14px; }
+}
+
+@media print {
+    body { background: white; }
+    main { max-width: none; margin: 0; padding: 0; }
+    section { break-inside: avoid; }
+    .scroll { overflow: visible; }
+    table { font-size: 12px; min-width: 0; }
+    th, td { padding: 9px 7px; }
+}
+
+
+.mobile-scroll-hint {
+    display: none;
+    color: #59636E;
+    font-size: 12px;
+    margin: 8px 0 12px;
+}
+@media (max-width: 700px) {
+    .mobile-scroll-hint { display: block; }
+}
+
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>Regression Results</h1>
+
+<p class="subtitle">
+Customer Engagement and Purchase Conversion Analysis
+· N = 12,243 shopping sessions
+</p>
+
+
+<!-- OLS TABLE -->
+
+<section aria-labelledby="ols-title">
+
+<h2 id="ols-title">
+Table 1. OLS — Product-Page Visits
+</h2>
+
+<p class="model-note">
+Preferred multiple regression · HC3 robust inference
+· R² = 0.017
+</p>
+
+<p class="mobile-scroll-hint" role="note">On smaller screens, swipe horizontally to view all table columns.</p>
+
+<div class="scroll">
+<table>
+
+<caption>
+Associations with the number of product-related pages visited
+</caption>
+
+<thead>
+<tr>
+    <th scope="col">Variable</th>
+    <th scope="col">Coefficient (pages)</th>
+    <th scope="col">95% confidence interval</th>
+    <th scope="col">p-value</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><th scope='row'>Returning Visitor (vs. New Visitor)</th><td>+16.39</td><td>[15.10, 17.68]</td><td>&lt;0.001</td></tr><tr><th scope='row'>SpecialDay</th><td>−7.95</td><td>[−11.44, −4.45]</td><td>&lt;0.001</td></tr>
+</tbody>
+
+</table>
+</div>
+
+<div class="notes" aria-label="Table 1 source and notes">
+<p><strong>Source:</strong> UCI Online Shoppers Purchasing Intention Dataset; author's calculations (N = 12,243 shopping sessions).</p>
+<p><strong>Note:</strong> Coefficients are expressed in product-page visits; 95% confidence intervals and p-values use HC3 heteroskedasticity-robust standard errors. Returning Visitor is compared with New Visitor (the reference category). Each coefficient holds the other explanatory variable constant. SpecialDay uses the original 0–1 proximity index. These are conditional associations, not causal effects.</p>
+</div>
+
+</section>
+
+
+<!-- LOGISTIC REGRESSION TABLE -->
+
+<section aria-labelledby="logit-title">
+
+<h2 id="logit-title">
+Table 2. Logistic Regression — Purchase Completion
+</h2>
+
+<p class="model-note">
+Preferred logistic model
+· McFadden pseudo-R² = 0.020
+</p>
+
+<p class="mobile-scroll-hint" role="note">On smaller screens, swipe horizontally to view all table columns.</p>
+
+<div class="scroll">
+<table>
+
+<caption>
+Log-odds, odds ratios and average marginal effects
+</caption>
+
+<thead>
+<tr>
+    <th scope="col">Variable</th>
+    <th scope="col">Log-odds coefficient</th>
+    <th scope="col">Odds ratio</th>
+    <th scope="col">Average marginal effect</th>
+    <th scope="col">p-value</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><th scope='row'>Returning Visitor (vs. New Visitor)</th><td><strong>−0.661</strong><span class='ci'>95% CI [−0.785, −0.537]</span></td><td><strong>0.516</strong><span class='ci'>95% CI [0.456, 0.584]</span></td><td><strong>−9.89 pp</strong><span class='ci'>95% CI [−11.99, −7.78] pp</span></td><td>&lt;0.001</td></tr><tr><th scope='row'>SpecialDay</th><td><strong>−1.604</strong><span class='ci'>95% CI [−1.997, −1.212]</span></td><td><strong>0.201</strong><span class='ci'>95% CI [0.136, 0.297]</span></td><td><strong>−20.60 pp</strong><span class='ci'>95% CI [−25.65, −15.56] pp</span></td><td>&lt;0.001</td></tr>
+</tbody>
+
+</table>
+</div>
+
+<div class="notes" aria-label="Table 2 source and notes">
+<p><strong>Source:</strong> UCI Online Shoppers Purchasing Intention Dataset; author's calculations (N = 12,243 shopping sessions).</p>
+
+<p>
+<strong>Note:</strong>
+Returning Visitor is compared with New Visitor
+(the reference category). For SpecialDay,
+effects are reported per one-unit increase
+in the original 0–1 proximity index.
+</p>
+
+<p>
+The displayed p-values refer to the logistic
+regression coefficients. Both average marginal
+effects are also statistically significant
+(p &lt; 0.001).
+</p>
+
+<p>
+<strong>AME:</strong> Average marginal effect.
+<strong>pp:</strong> Percentage points.
+For Returning Visitor, the AME represents
+the average discrete change from New Visitor
+to Returning Visitor. For SpecialDay,
+the AME is an average local derivative,
+not the total change from 0 to 1.
+</p>
+
+<p>
+Odds ratios describe changes in <strong>odds</strong>,
+not equivalent percentage changes in purchase
+probability. All results describe associations,
+not causal effects.
+</p>
+
+</div>
+
+</section>
+
+<p class="foot">Both tables reproduce the specifications in <code>professional_case_FINAL.ipynb</code>. The full data citation and sample construction are documented in <code>docs/data_and_attribution.md</code>.</p>
+
+</main>
+</body>
+</html>

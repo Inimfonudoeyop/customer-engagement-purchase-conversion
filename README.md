@@ -6,7 +6,7 @@
 
 Which observable visitor and shopping-session characteristics are associated with (1) product-page browsing activity and (2) completion of a purchase? The study examines **associations rather than causal effects**.
 
-**[Read the technical research report (PDF)](reports/Customer_Engagement_Technical_Report_FINAL.pdf).**
+**[Read the technical research report (PDF)](https://github.com/Inimfonudoeyop/customer-engagement-purchase-conversion/blob/main/reports/Technical%20Report.pdf)**
 
 This is a session-level analysis using the [UCI Online Shoppers Purchasing Intention Dataset](https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset). The dataset has **12,330 sessions** before the documented sample restrictions and **12,243 sessions** in the preferred analytical sample.
 
@@ -29,7 +29,7 @@ The preferred logistic model associates returning-visitor sessions with **lower 
 
 | File or folder | Purpose |
 | --- | --- |
-| `reports/Customer_Engagement_Technical_Report_FINAL.pdf` | Complete technical report with the approved figures, regression tables, diagnostic assessment, interpretation, and limitations. |
+| `reports/Technical Report.pdf` | Complete technical report with the approved figures, regression tables, diagnostic assessment, interpretation, and limitations. |
 | `professional_case_FINAL.ipynb` | Author’s original analytical code, outputs and research decisions, with Markdown-only editorial polishing; includes cleaning, exploration, diagnostics, robustness and interpretation. |
 | `visualizations_final.ipynb` | Curated presentation notebook with the three final visualization components; excludes the superseded binary SpecialDay chart. |
 | `online_shoppers_intention.csv` | Raw source dataset (CC BY 4.0; attribution below). |
